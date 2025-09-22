@@ -1,0 +1,13 @@
+📋 Próximos Passos Sugeridos (Opcionais):
+
+    Dados de Teste: Criar um seeder com transações e categorias de exemplo
+
+    Relatórios: Adicionar gráficos e relatórios mensais/anuais
+
+    Exportação: Implementar exportação para PDF/Excel
+
+    Categorias Padrão: Criar categorias automáticas para novos usuários
+
+    Metas Financeiras: Sistema de metas e orçamentos
+
+

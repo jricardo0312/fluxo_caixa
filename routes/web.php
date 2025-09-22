@@ -1,35 +1,55 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\TransactionController;
-use App\Http\Controllers\ReportController;
+// use App\Http\Controllers\CategoryController;
+// use App\Http\Controllers\DashboardController;
+// use App\Http\Controllers\TransactionController;
+// use App\Http\Controllers\Auth\LoginController;
+// use Illuminate\Support\Facades\Route;
 
+// // Rotas públicas
 // Route::get('/', function () {
-//     return view('welcome');
+//     return view('auth.login');
+// })->name('login.page');
+
+// Route::get('/login', function () {
+//     return view('auth.login');
+// })->name('login');
+
+// Route::post('/login', [LoginController::class, 'login']);
+
+// // Rotas protegidas
+// Route::middleware('auth')->group(function () {
+//     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+//     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+//     Route::resource('categories', CategoryController::class);
+//     Route::resource('transactions', TransactionController::class);
 // });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
+
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\Auth\LoginController;
+use Illuminate\Support\Facades\Route;
+
+// Rotas públicas
+Route::get('/', function () {
+    return view('auth.login');
+})->name('login.page');
+
+Route::get('/login', function () {
+    return view('auth.login');
+})->name('login');
+
+Route::post('/login', [LoginController::class, 'login']);
+
+// Rotas protegidas
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
-    Route::get('/reports/balance-sheet', [ReportController::class, 'balanceSheet'])->name('reports.balance_sheet');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
+    Route::resource('categories', CategoryController::class);
     Route::resource('transactions', TransactionController::class);
-    // As rotas de resource já criam automaticamente:
-    // GET /transactions -> index (lista todas as transações)
-    // GET /transactions/create -> create (formulário de nova transação)
-    // POST /transactions -> store (salva a nova transação)
-    // GET /transactions/{transaction}/edit -> edit (formulário de edição)
-    // PUT/PATCH /transactions/{transaction} -> update (atualiza a transação)
-    // DELETE /transactions/{transaction} -> destroy (deleta a transação)
-
 });
-
-require __DIR__ . '/auth.php';

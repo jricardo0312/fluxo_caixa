@@ -9,16 +9,27 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
+    // public function up(): void
+    // {
+    //     Schema::create('categories', function (Blueprint $table) {
+    //         $table->id(); // Equivalente a BIGINT UNSIGNED NOT NULL AUTO_INCREMENT
+    //         $table->string('name'); // VARCHAR(255) NOT NULL
+    //         $table->enum('type', ['revenue', 'expense']); // ENUM com os valores especificados
+    //         $table->foreignId('user_id') // BIGINT UNSIGNED NOT NULL
+    //             ->constrained() // Cria a foreign key
+    //             ->onDelete('cascade'); // ON DELETE CASCADE
+    //         $table->timestamps(); // created_at e updated_at TIMESTAMP NULL
+    //     });
+    // }
+
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-            $table->id(); // Equivalente a BIGINT UNSIGNED NOT NULL AUTO_INCREMENT
-            $table->string('name'); // VARCHAR(255) NOT NULL
-            $table->enum('type', ['revenue', 'expense']); // ENUM com os valores especificados
-            $table->foreignId('user_id') // BIGINT UNSIGNED NOT NULL
-                ->constrained() // Cria a foreign key
-                ->onDelete('cascade'); // ON DELETE CASCADE
-            $table->timestamps(); // created_at e updated_at TIMESTAMP NULL
+            $table->id();
+            $table->string('name');
+            $table->enum('type', ['revenue', 'expense']);
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->timestamps();
         });
     }
 

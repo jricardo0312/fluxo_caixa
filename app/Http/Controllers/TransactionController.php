@@ -6,98 +6,102 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreTransactionRequest;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateTransactionRequest;
+use App\Models\Transaction;
+use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 
 
 class TransactionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $transactions = Transaction::where('user_id', Auth::id())
+            ->with('category')
+            ->orderBy('date', 'desc')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('transactions.index', compact('transactions'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $categories = Category::where('user_id', Auth::id())->get();
+        return view('transactions.create', compact('categories'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreTransactionRequest $request)
+    public function store(Request $request)
     {
-        $data = $request->validated();
-        $data['user_id'] = auth()->id();
+        $request->validate([
+            'description' => 'required|string|max:255',
+            'amount' => 'required|numeric|min:0.01',
+            'type' => 'required|in:revenue,expense',
+            'date' => 'required|date',
+            'category_id' => 'nullable|exists:categories,id'
+        ]);
 
-        Transaction::create($data);
+        Transaction::create([
+            'description' => $request->description,
+            'amount' => $request->amount,
+            'type' => $request->type,
+            'date' => $request->date,
+            'category_id' => $request->category_id,
+            'user_id' => Auth::id()
+        ]);
 
-        return redirect()->route('dashboard')->with('success', 'Transação criada com sucesso!');
+        return redirect()->route('transactions.index')->with('success', 'Transação criada com sucesso!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function show(Transaction $transaction)
     {
-        //
+        if ($transaction->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        return view('transactions.show', compact('transaction'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Transaction $transaction)
     {
-        // 1. Garante que o usuário só pode editar as próprias transações.
-        if ($transaction->user_id !== auth()->id()) {
+        if ($transaction->user_id !== Auth::id()) {
             abort(403, 'Acesso não autorizado.');
         }
 
-        // 2. Busca todas as categorias do usuário para o selectbox.
-        $categories = auth()->user()->categories;
+        $categories = Category::where('user_id', Auth::id())->get();
+        return view('transactions.edit', compact('transaction', 'categories'));
 
-        // 3. Retorna a view 'transactions.edit' com os dados da transação e categorias.
+
+        $categories = Category::where('user_id', Auth::id())->get();
         return view('transactions.edit', compact('transaction', 'categories'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateTransactionRequest $request, Transaction $transaction)
+    public function update(Request $request, Transaction $transaction)
     {
-        // 1. Garante novamente que o usuário só pode editar as próprias transações.
-        if ($transaction->user_id !== auth()->id()) {
-            abort(403, 'Acesso não autorizado.');
+        if ($transaction->user_id !== Auth::id()) {
+            abort(403);
         }
 
-        // 2. Valida os dados do formulário usando a Form Request.
-        $validatedData = $request->validated();
+        $request->validate([
+            'description' => 'required|string|max:255',
+            'amount' => 'required|numeric|min:0.01',
+            'type' => 'required|in:revenue,expense',
+            'date' => 'required|date',
+            'category_id' => 'nullable|exists:categories,id'
+        ]);
 
-        // 3. Atualiza a transação com os novos dados.
-        $transaction->update($validatedData);
+        $transaction->update($request->all());
 
-        // 4. Redireciona o usuário de volta para a dashboard.
-        return redirect()->route('dashboard')->with('success', 'Transação atualizada com sucesso!');
+        return redirect()->route('transactions.index')->with('success', 'Transação atualizada com sucesso!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Transaction $transaction)
     {
-        // 1. Garante que o usuário só pode excluir as próprias transações.
-        if ($transaction->user_id !== auth()->id()) {
-            abort(403, 'Acesso não autorizado.');
+        if ($transaction->user_id !== Auth::id()) {
+            abort(403);
         }
 
-        // 2. Deleta a transação do banco de dados.
         $transaction->delete();
 
-        // 3. Redireciona o usuário de volta para a dashboard.
-        return redirect()->route('dashboard')->with('success', 'Transação excluída com sucesso!');
+        return redirect()->route('transactions.index')->with('success', 'Transação excluída com sucesso!');
     }
 }
