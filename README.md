@@ -2,6 +2,7 @@
 
 Este projeto foi desenvolvido com o auxílio da **DeepSeek AI** e **ChatGPT AI**
 para solução de problemas técnicos, debugging e implementação de funcionalidades específicas.
+**Não deve ser utilizado em produção**, ainda apresenta bugs e fragilidades de segurança. 
 
 ### Ferramentas Utilizadas
 - **Laravel 12.x** - Framework PHP
