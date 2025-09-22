@@ -1,61 +1,345 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 💰 Fluxo de Caixa - Sistema de Gestão Financeira
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este projeto foi desenvolvido com o auxílio da **DeepSeek AI** e **ChatGPT AI**
+para solução de problemas técnicos, debugging e implementação de funcionalidades específicas.
 
-## About Laravel
+### Ferramentas Utilizadas
+- **Laravel 12.x** - Framework PHP
+- **Bootstrap 5.x** - Framework CSS  
+- **MySQL 8.x** - Banco de dados
+- **DeepSeek AI** e **ChatGPT AI** - Assistentes de desenvolvimento. 
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Laravel](https://img.shields.io/badge/Laravel-12.x-FF2D20?style=for-the-badge&logo=laravel)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.x-7952B3?style=for-the-badge&logo=bootstrap)
+![MySQL](https://img.shields.io/badge/MySQL-8.x-4479A1?style=for-the-badge&logo=mysql)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Um sistema completo de gestão financeira pessoal desenvolvido em Laravel 12.x para controle de receitas, despesas e categorias.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 📋 Índice
 
-## Learning Laravel
+- [Funcionalidades](#-funcionalidades)
+- [Tecnologias](#-tecnologias)
+- [Pré-requisitos](#-pré-requisitos)
+- [Instalação](#-instalação)
+- [Configuração](#-configuração)
+- [Uso](#-uso)
+- [Estrutura do Projeto](#-estrutura-do-projeto)
+- [API Endpoints](#-api-endpoints)
+- [Desenvolvimento](#-desenvolvimento)
+- [Contribuição](#-contribuição)
+- [Licença](#-licença)
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Funcionalidades
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 📊 Dashboard
+- **Visão geral** do saldo atual
+- **Métricas mensais** de receitas e despesas
+- **Gráficos** e estatísticas financeiras
+- **Últimas transações** realizadas
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 💳 Gestão de Transações
+- **Cadastro** de receitas e despesas
+- **Edição** e **exclusão** de transações
+- **Filtros** por data, categoria e tipo
+- **Categorização** automática
 
-## Laravel Sponsors
+### 🏷️ Gestão de Categorias
+- **CRUD completo** de categorias
+- **Categorias por tipo** (receita/despesa)
+- **Validação** de integridade
+- **Estatísticas** por categoria
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 🔐 Autenticação
+- **Sistema de login** seguro
+- **Proteção de rotas**
+- **Dados segregados** por usuário
 
-### Premium Partners
+## 🛠️ Tecnologias
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- **Backend:** Laravel 12.x
+- **Frontend:** Bootstrap 5.x, Vite
+- **Database:** MySQL 8.x
+- **Autenticação:** Laravel Auth
+- **Icons:** Bootstrap Icons
 
-## Contributing
+## 📦 Pré-requisitos
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.2 ou superior
+- Composer 2.x
+- MySQL 8.x
+- Node.js 18.x ou superior
+- NPM ou Yarn
 
-## Code of Conduct
+## 🚀 Instalação
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 1. Clone o repositório
+```bash
+git clone https://github.com/jricardo0312/fluxo_caixa.git
+cd fluxo_caixa
+```
 
-## Security Vulnerabilities
+### 2. Instale as dependências do PHP
+```bash
+composer install
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 3. Instale as dependências do JavaScript
+```bash
+npm install
+```
 
-## License
+### 4. Configure o ambiente
+```bash
+cp .env.example .env
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Edite o arquivo `.env` com suas configurações:
+```env
+APP_NAME="Fluxo de Caixa"
+APP_ENV=local
+APP_KEY=
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=fluxo_caixa
+DB_USERNAME=seu_usuario
+DB_PASSWORD=sua_senha
+```
+
+### 5. Gere a chave da aplicação
+```bash
+php artisan key:generate
+```
+
+### 6. Execute as migrations
+```bash
+php artisan migrate
+```
+
+### 7. Popule o banco com dados de exemplo
+```bash
+php artisan db:seed
+```
+
+### 8. Compile os assets
+```bash
+npm run build
+```
+
+### 9. Inicie o servidor
+```bash
+php artisan serve
+```
+
+Acesse: http://localhost:8000
+
+## ⚙️ Configuração
+
+### Credenciais Padrão
+Após executar o seeder, use:
+- **Email:** `admin@fluxocaixa.com`
+- **Senha:** `senha123`
+
+### Configurações Adicionais
+
+#### Permissões de Storage
+```bash
+chmod -R 775 storage
+chmod -R 775 bootstrap/cache
+```
+
+#### Otimização (Opcional)
+```bash
+php artisan optimize
+php artisan config:cache
+php artisan route:cache
+```
+
+## 💻 Uso
+
+### 📊 Dashboard
+Acesse o dashboard para ter uma visão geral das suas finanças:
+- Saldo atual
+- Receitas e despesas do mês
+- Gráficos de desempenho
+- Últimas transações
+
+### ➕ Adicionar Transação
+1. Navegue até **Transações**
+2. Clique em **Nova Transação**
+3. Preencha os dados:
+   - Descrição
+   - Valor
+   - Tipo (Receita/Despesa)
+   - Data
+   - Categoria (opcional)
+
+### 🏷️ Gerenciar Categorias
+1. Acesse **Categorias**
+2. Crie categorias para organizar suas transações
+3. Atribua tipo (Receita/Despesa)
+
+## 📁 Estrutura do Projeto
+
+```
+fluxo_caixa/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       ├── DashboardController.php
+│   │       ├── CategoryController.php
+│   │       └── TransactionController.php
+│   ├── Models/
+│   │   ├── User.php
+│   │   ├── Category.php
+│   │   └── Transaction.php
+│   └── Providers/
+├── database/
+│   ├── migrations/
+│   │   ├── create_categories_table.php
+│   │   └── create_transactions_table.php
+│   └── seeders/
+├── resources/
+│   ├── views/
+│   │   ├── components/
+│   │   ├── categories/
+│   │   ├── transactions/
+│   │   ├── dashboard.blade.php
+│   │   └── auth/
+│   └── css/
+├── routes/
+│   └── web.php
+└── public/
+```
+
+## 🔌 API Endpoints
+
+### Autenticação
+- `POST /login` - Efetuar login
+- `POST /logout` - Efetuar logout
+
+### Transações
+- `GET /transactions` - Listar transações
+- `POST /transactions` - Criar transação
+- `GET /transactions/{id}` - Mostrar transação
+- `PUT /transactions/{id}` - Atualizar transação
+- `DELETE /transactions/{id}` - Excluir transação
+
+### Categorias
+- `GET /categories` - Listar categorias
+- `POST /categories` - Criar categoria
+- `GET /categories/{id}` - Mostrar categoria
+- `PUT /categories/{id}` - Atualizar categoria
+- `DELETE /categories/{id}` - Excluir categoria
+
+## 🛠️ Desenvolvimento
+
+### Modo Desenvolvimento
+```bash
+# Compilar assets em tempo real
+npm run dev
+
+# Servidor de desenvolvimento
+php artisan serve
+```
+
+### Comandos Úteis
+```bash
+# Limpar cache
+php artisan optimize:clear
+
+# Criar novo controller
+php artisan make:controller NomeController
+
+# Criar nova migration
+php artisan make:migration create_nome_table
+
+# Executar testes
+php artisan test
+```
+
+### Estrutura do Banco de Dados
+
+#### Tabela: categories
+```sql
+id - BIGINT (Primary Key)
+name - VARCHAR(255)
+type - ENUM('revenue', 'expense')
+user_id - BIGINT (Foreign Key)
+created_at - TIMESTAMP
+updated_at - TIMESTAMP
+```
+
+#### Tabela: transactions
+```sql
+id - BIGINT (Primary Key)
+description - TEXT
+amount - DECIMAL(10,2)
+type - ENUM('revenue', 'expense')
+date - DATE
+category_id - BIGINT (Foreign Key, nullable)
+user_id - BIGINT (Foreign Key)
+created_at - TIMESTAMP
+updated_at - TIMESTAMP
+```
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas! Siga os passos:
+
+1. Fork o projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+### Padrões de Código
+- Siga os [PSR standards](https://www.php-fig.org/psr/)
+- Use commits semânticos
+- Mantenha a documentação atualizada
+
+## 📝 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para detalhes.
+
+## 👥 Autores
+
+- **J. Ricardo** - [jricardo0312](https://github.com/jricardo0312)
+
+## 🙏 Agradecimentos
+
+- Equipe do Laravel
+- Comunidade Bootstrap
+- Todos os contribuidores
+
+---
+
+## 📞 Suporte
+
+Se encontrar algum problema ou tiver dúvidas:
+
+1. Verifique a [documentação](#-uso)
+2. Procure em [Issues](https://github.com/jricardo0312/fluxo_caixa/issues)
+3. Crie uma nova issue se necessário
+
+## 🔄 Atualizações Futuras
+
+- [ ] Relatórios PDF
+- [ ] Gráficos avançados
+- [ ] Metas financeiras
+- [ ] Importação/exportação de dados
+- [ ] API REST completa
+- [ ] App mobile
+
+---
+
+**Desenvolvido com ❤️ usando Laravel e Bootstrap**
+
+--- 
+
+<div align="center">
+
+### ⭐️ Não esqueça de dar uma estrela no repositório se este projeto te ajudou!
+
+</div>
